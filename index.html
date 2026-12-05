@@ -235,20 +235,14 @@ footer.pie{background:#08170f;color:rgba(255,255,255,.6);padding:34px 0;font-siz
 .fila-serv p{transition-delay:.28s,.28s,0s}
 .fila-serv.visto h3,.fila-serv.visto p{opacity:1;transform:none}
 
-/* Franja que corre con el scroll */
-.banda{background:var(--tinta);padding:70px 0 120px;overflow:clip;position:relative;z-index:1}
-.banda-cinta{background:var(--dron);color:var(--tinta);transform:rotate(-2.4deg);width:112%;margin-left:-6%;overflow:hidden;white-space:nowrap}
-.banda-pista{display:inline-flex;align-items:center;gap:34px;padding:20px 0;position:relative;left:-1500px;font-family:var(--display);font-weight:800;font-variation-settings:"wdth" 112;font-size:clamp(1.7rem,4.2vw,3.2rem);will-change:transform}
-.banda-pista svg{width:64px;height:32px;flex:none}
-
 /* Galería que avanza de lado mientras bajas */
 .fotos{padding:0;overflow:clip}
-.fotos-fijo{padding:clamp(80px,12vw,150px) 0 clamp(70px,10vw,120px)}
+.fotos-fijo{padding:clamp(80px,12vw,150px) 0 calc(clamp(70px,10vw,120px) + 60px)}
 .foto-caja svg,.foto-caja img{transform:translateX(var(--px,0px));scale:1.16;transition:scale .9s cubic-bezier(.2,.8,.2,1)}
 .foto:hover .foto-caja svg,.foto:hover .foto-caja img{scale:1.24}
 .foto-caja img{transition:scale .9s cubic-bezier(.2,.8,.2,1)}
 .fotos.pin .fotos-pin{height:var(--h,auto)}
-.fotos.pin .fotos-fijo{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:96px 0 34px;overflow:hidden}
+.fotos.pin .fotos-fijo{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:center;padding:96px 0 90px;overflow:hidden}
 .fotos.pin .fotos-cab{margin-bottom:26px}
 .fotos.pin .flechas{display:none}
 .fotos.pin .tira{overflow:visible;scroll-snap-type:none;width:max-content;transform:translateX(var(--tx,0px));will-change:transform;padding-bottom:0}
@@ -281,7 +275,6 @@ footer.pie{background:#08170f;color:rgba(255,255,255,.6);padding:34px 0;font-siz
   .declara-fijo{position:static;height:auto}
   .declara .w{opacity:1}
   .progreso{display:none}
-  .banda-pista{left:0}
   .lluvia line{animation:none}
   .foto-caja svg,.foto-caja img{transition:none}
 }
@@ -461,11 +454,6 @@ footer.pie a,.contacto a{display:inline-block;padding:10px 0}
 </div></div>
 </section>
 
-<!-- ================= FRANJA ================= -->
-<section class="banda" id="banda" aria-hidden="true">
-  <div class="banda-cinta"><div class="banda-pista" id="bandaPista"><span>Aplicación aérea con dron</span><svg viewBox="0 0 200 100" fill="currentColor" stroke="currentColor"><use href="#dron-simple"/></svg><span>Reporte de cada servicio</span><svg viewBox="0 0 200 100" fill="currentColor" stroke="currentColor"><use href="#dron-simple"/></svg><span>Cotización por hectárea</span><svg viewBox="0 0 200 100" fill="currentColor" stroke="currentColor"><use href="#dron-simple"/></svg><span>Seguimiento después del vuelo</span><svg viewBox="0 0 200 100" fill="currentColor" stroke="currentColor"><use href="#dron-simple"/></svg><span>Aplicación aérea con dron</span><svg viewBox="0 0 200 100" fill="currentColor" stroke="currentColor"><use href="#dron-simple"/></svg><span>Reporte de cada servicio</span><svg viewBox="0 0 200 100" fill="currentColor" stroke="currentColor"><use href="#dron-simple"/></svg><span>Cotización por hectárea</span><svg viewBox="0 0 200 100" fill="currentColor" stroke="currentColor"><use href="#dron-simple"/></svg><span>Seguimiento después del vuelo</span><svg viewBox="0 0 200 100" fill="currentColor" stroke="currentColor"><use href="#dron-simple"/></svg><span>Aplicación aérea con dron</span><svg viewBox="0 0 200 100" fill="currentColor" stroke="currentColor"><use href="#dron-simple"/></svg><span>Reporte de cada servicio</span><svg viewBox="0 0 200 100" fill="currentColor" stroke="currentColor"><use href="#dron-simple"/></svg><span>Cotización por hectárea</span><svg viewBox="0 0 200 100" fill="currentColor" stroke="currentColor"><use href="#dron-simple"/></svg><span>Seguimiento después del vuelo</span><svg viewBox="0 0 200 100" fill="currentColor" stroke="currentColor"><use href="#dron-simple"/></svg></div></div>
-</section>
-
 <!-- ================= RESEÑAS ================= -->
 <section class="resenas" id="resenas">
   <div class="contenedor">
@@ -608,7 +596,6 @@ footer.pie a,.contacto a{display:inline-block;padding:10px 0}
   var puntero = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var progreso = $('progreso'), declara = $('declara'), pal = [];
   var surcosHero = document.querySelector('.hero-surcos svg');
-  var banda = $('banda'), pista = $('bandaPista');
   var fotosSec = $('vuelos'), fotosPin = $('fotosPin'), tira = $('tira');
   var figuras = Array.prototype.slice.call(document.querySelectorAll('.foto'));
   var tarjetas = Array.prototype.slice.call(document.querySelectorAll('.res'));
@@ -671,10 +658,6 @@ footer.pie a,.contacto a{display:inline-block;padding:10px 0}
     for (var i = 0; i < n; i++){
       palabrasFrase[i].style.opacity = (0.14 + 0.86 * acota(pd * n - i, 0, 1)).toFixed(3);
     }
-
-    // Franja
-    var rb = banda.getBoundingClientRect();
-    pista.style.transform = 'translateX(' + (rb.top * 0.9) + 'px)';
 
     // Galería
     if (pinActivo){
