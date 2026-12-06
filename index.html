@@ -79,6 +79,7 @@ section[id]{scroll-margin-top:40px}
 .hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 20% 40%,rgba(13,36,24,.88) 0%,rgba(13,36,24,.35) 55%,rgba(13,36,24,0) 100%)}
 .hero .contenedor{position:relative;z-index:2}
 .hero h1{font-size:clamp(3rem,8.4vw,7.6rem);font-weight:900;text-transform:none}
+@media (min-width:700px){.hero h1{font-size:clamp(3rem,7.2vw,6.2rem)}}
 .hero h1 .linea{display:block;overflow:hidden;padding-bottom:.08em}
 .hero h1 .linea span{display:block;transform:translateY(105%);font-variation-settings:"wdth" 50;animation:sube 1.15s cubic-bezier(.2,.8,.2,1) forwards}
 .hero h1 .linea:nth-child(2) span{animation-delay:.18s}
@@ -92,6 +93,7 @@ section[id]{scroll-margin-top:40px}
 @keyframes aparece{to{opacity:1}}
 .dron-hero{position:absolute;z-index:1;right:3vw;top:36%;width:min(30vw,430px);color:#f0641e;will-change:transform;transform:translateY(-50%) translateY(var(--dy,0px));opacity:0;animation:aparece 1.2s 1.2s forwards}
 .dron-hero .flota{animation:flota 6s ease-in-out infinite}
+@media (min-width:861px){.dron-hero{top:54%}}
 @keyframes flota{50%{transform:translateY(-14px) rotate(-1.2deg)}}
 .rotor{transform-box:fill-box;transform-origin:center;animation:giro .09s linear infinite alternate}
 @keyframes giro{from{transform:scaleX(1)}to{transform:scaleX(.55)}}
